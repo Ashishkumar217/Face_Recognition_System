@@ -1,14 +1,14 @@
 import cv2
 import os
 
-# Load Haar Cascade
+
 face_cascade = cv2.CascadeClassifier("haarcascade_frontalface_default.xml")
 
-# Load trained model
+
 recognizer = cv2.face.LBPHFaceRecognizer_create()
 recognizer.read("trainer/trainer.yml")
 
-# Load labels
+
 labels = {}
 
 with open("trainer/labels.txt", "r") as f:
@@ -16,7 +16,7 @@ with open("trainer/labels.txt", "r") as f:
         id, name = line.strip().split(",")
         labels[int(id)] = name
 
-# Open webcam
+
 cap = cv2.VideoCapture(0)
 
 print("Press 'q' to quit.")

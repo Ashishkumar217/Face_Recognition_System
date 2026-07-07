@@ -3,10 +3,10 @@ import os
 import numpy as np
 from PIL import Image
 
-# Dataset folder
+
 DATASET_DIR = "dataset"
 
-# Create recognizer
+
 recognizer = cv2.face.LBPHFaceRecognizer_create()
 
 faces = []
@@ -17,7 +17,7 @@ current_id = 0
 
 print("Reading images...")
 
-# Read all images
+
 for person_name in os.listdir(DATASET_DIR):
 
     person_path = os.path.join(DATASET_DIR, person_name)
@@ -46,13 +46,13 @@ print("Training model...")
 
 recognizer.train(faces, np.array(labels))
 
-# Create trainer folder if not exists
+
 os.makedirs("trainer", exist_ok=True)
 
-# Save trained model
+
 recognizer.save("trainer/trainer.yml")
 
-# Save labels
+
 with open("trainer/labels.txt", "w") as f:
     for name, idx in label_ids.items():
         f.write(f"{idx},{name}\n")

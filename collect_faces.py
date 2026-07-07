@@ -1,17 +1,17 @@
 import cv2
 import os
 
-# Ask for person's name
+
 person_name = input("Enter person's name: ").strip()
 
 # Create folder if it doesn't exist
 dataset_path = os.path.join("dataset", person_name)
 os.makedirs(dataset_path, exist_ok=True)
 
-# Load Haar Cascade
+
 face_detector = cv2.CascadeClassifier("haarcascade_frontalface_default.xml")
 
-# Open webcam
+
 cap = cv2.VideoCapture(0)
 
 count = 0
